@@ -52,6 +52,7 @@ This files is the configuration you need to backup. For example,
 * `include` are the directories that you want to make a backup
 * `exclude` are folders you want to exclude
 * `mariadb` are MariaDB servers. This servers must be in the same netrwork
+* `postgresql` are PostgreSQL servers. Uses pg_dumpall to dump all databases including globals (roles, tablespaces)
 * `prune`, it's the configuration to clean older backup using retention policies, as `whitin`, `weekly` and `monthly`
 
 ```json
@@ -81,6 +82,14 @@ This files is the configuration you need to backup. For example,
         {
             "host": "mariadb",
             "port": "3306",
+            "password": "mypass"
+        }
+    ],
+    "postgresql": [
+        {
+            "host": "postgresql",
+            "port": "5432",
+            "username": "postgres",
             "password": "mypass"
         }
     ],

@@ -27,6 +27,14 @@
             "password": "mypass"
         }
     ],
+    "postgresql": [
+        {
+            "host": "postgresql",
+            "port": "5432",
+            "username": "postgres",
+            "password": "mypass"
+        }
+    ],
     "prune": {
         "within": "5d",
         "weekly": "2",

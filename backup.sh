@@ -34,6 +34,16 @@ do
                  --password=$MARIADB_PASSWORD > /backup/${MARIADB_HOST}_dump.sql
 done
 
+# PostgreSQL
+cat "$CONFIG_FILE" | jq -r '.postgresql[] | .host + "|" + .port + "|" + .username + "|" + .password' | while IFS="|" read -r PG_HOST PG_PORT PG_USER PG_PASSWORD
+do
+    echo "=== Backup PostgreSQL ${PG_HOST} ==="
+    PGPASSWORD=$PG_PASSWORD pg_dumpall \
+                 -h $PG_HOST \
+                 -p $PG_PORT \
+                 -U $PG_USER > /backup/${PG_HOST}_pg_dump.sql
+done
+
 echo "=== Start backup at $BORG_REPOSITORY ==="
 
 # Backup
