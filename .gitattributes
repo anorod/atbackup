@@ -1,0 +1,14 @@
+# Force LF line endings for shell scripts and config files
+*.sh text eol=lf
+hooks/* text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.hcl text eol=lf
+*.txt text eol=lf
+Dockerfile text eol=lf
+.dockerignore text eol=lf
+.justfile text eol=lf
+
+# Default for all other text files
+* text
