@@ -24,7 +24,7 @@ echo "=== Doing backup at $(date) ==="
 if [[ ! -d "/backup" ]]; then
     mkdir "/backup"
 fi
-cat "$CONFIG_FILE" | jq -r '.mariadb[] | .host + "|" + .port + "|" + .password' | while IFS="|" read -r MARIADB_HOST MARIADB_PORT MARIADB_PASSWORD
+cat "$CONFIG_FILE" | jq -r '(.mariadb // [])[] | .host + "|" + .port + "|" + .password' | while IFS="|" read -r MARIADB_HOST MARIADB_PORT MARIADB_PASSWORD
 do
     echo "=== Backup Mariadb ${MARIADB_HOST} ==="
     mariadb-dump --all-databases \
@@ -35,7 +35,7 @@ do
 done
 
 # PostgreSQL
-cat "$CONFIG_FILE" | jq -r '.postgresql[] | .host + "|" + .port + "|" + .username + "|" + .password' | while IFS="|" read -r PG_HOST PG_PORT PG_USER PG_PASSWORD
+cat "$CONFIG_FILE" | jq -r '(.postgresql // [])[] | .host + "|" + .port + "|" + .username + "|" + .password' | while IFS="|" read -r PG_HOST PG_PORT PG_USER PG_PASSWORD
 do
     echo "=== Backup PostgreSQL ${PG_HOST} ==="
     PGPASSWORD=$PG_PASSWORD pg_dumpall \
@@ -49,7 +49,7 @@ echo "=== Start backup at $BORG_REPOSITORY ==="
 # Backup
 INCLUDE=$(cat "$CONFIG_FILE" | jq -r '.include | join(" ")')
 echo "Include: $INCLUDE"
-EXCLUDE=$(cat "$CONFIG_FILE" | jq -r '.exclude | map("--exclude \"" + . + "\"") | join(" ")')
+EXCLUDE=$(cat "$CONFIG_FILE" | jq -r '(.exclude // []) | map("--exclude \"" + . + "\"") | join(" ")')
 echo "Exclude: $EXCLUDE"
 WITHIN=$(cat "$CONFIG_FILE" | jq -r '.prune.within')
 echo "Within: $WITHIN"
